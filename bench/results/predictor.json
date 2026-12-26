@@ -1,0 +1,1657 @@
+{
+ "held_out_rows": 800000,
+ "report": {
+  "create_index": {
+   "median_error_factor": 1.18,
+   "baseline_error_factor": 4.52,
+   "interval_coverage": 1.0,
+   "test_runs": 9
+  },
+  "rewrite": {
+   "median_error_factor": 1.1,
+   "baseline_error_factor": 7.88,
+   "interval_coverage": 1.0,
+   "test_runs": 9
+  },
+  "scan": {
+   "median_error_factor": 1.32,
+   "baseline_error_factor": 5.87,
+   "interval_coverage": 0.67,
+   "test_runs": 9
+  },
+  "validate_fk": {
+   "median_error_factor": 1.47,
+   "baseline_error_factor": 6.01,
+   "interval_coverage": 1.0,
+   "test_runs": 9
+  },
+  "update_all": {
+   "median_error_factor": 1.16,
+   "baseline_error_factor": 8.51,
+   "interval_coverage": 0.89,
+   "test_runs": 9
+  }
+ },
+ "runs": [
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 20.08
+  },
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 19.26
+  },
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 17.4
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 128.87
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 141.12
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 128.28
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 4.95
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 4.21
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 3.68
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 21.17
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 18.8
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 13.96
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 140.51
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 151.81
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 1409024,
+   "ms": 167.97
+  },
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 22.01
+  },
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 21.55
+  },
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 18.08
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 131.73
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 157.51
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 134.56
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 4.55
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 4.88
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 4.55
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 17.04
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 10.51
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 11.53
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 181.34
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 178.46
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 3530752,
+   "ms": 227.93
+  },
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 17.88
+  },
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 18.16
+  },
+  {
+   "op": "create_index",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 18.47
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 134.02
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 215.91
+  },
+  {
+   "op": "rewrite",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 135.75
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 5.13
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 6.55
+  },
+  {
+   "op": "scan",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 4.76
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 15.11
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 13.95
+  },
+  {
+   "op": "validate_fk",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 17.46
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 200.1
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 245.54
+  },
+  {
+   "op": "update_all",
+   "rows": 20000,
+   "bytes": 7168000,
+   "ms": 311.11
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 36.36
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 39.19
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 37.88
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 269.9
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 261.9
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 270.03
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 6.38
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 6.84
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 6.32
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 19.69
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 19.58
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 18.0
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 442.84
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 455.48
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 3457024,
+   "ms": 489.82
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 173.54
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 70.31
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 70.92
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 264.75
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 318.61
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 446.74
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 5.29
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 5.18
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 5.19
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 15.7
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 14.83
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 18.11
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 412.66
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 459.74
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 8757248,
+   "ms": 476.82
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 68.39
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 69.26
+  },
+  {
+   "op": "create_index",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 64.47
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 420.7
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 490.87
+  },
+  {
+   "op": "rewrite",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 411.49
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 9.4
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 7.76
+  },
+  {
+   "op": "scan",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 8.21
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 26.37
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 20.59
+  },
+  {
+   "op": "validate_fk",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 19.06
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 635.54
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 657.94
+  },
+  {
+   "op": "update_all",
+   "rows": 50000,
+   "bytes": 17850368,
+   "ms": 791.96
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 59.59
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 54.18
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 65.09
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 476.38
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 526.66
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 503.61
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 8.38
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 9.49
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 9.58
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 31.86
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 26.07
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 26.26
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 647.39
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 785.66
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 6873088,
+   "ms": 686.78
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 85.4
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 176.33
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 91.89
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 566.71
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 625.82
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 642.72
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 11.35
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 11.52
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 11.6
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 33.62
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 27.89
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 25.82
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 837.43
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 1012.47
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 17473536,
+   "ms": 993.01
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 125.65
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 198.53
+  },
+  {
+   "op": "create_index",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 118.1
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 1100.59
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 1041.67
+  },
+  {
+   "op": "rewrite",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 1085.73
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 14.69
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 17.53
+  },
+  {
+   "op": "scan",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 13.17
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 41.21
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 44.13
+  },
+  {
+   "op": "validate_fk",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 37.82
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 1311.85
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 1389.1
+  },
+  {
+   "op": "update_all",
+   "rows": 100000,
+   "bytes": 35667968,
+   "ms": 2161.08
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 152.36
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 147.5
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 146.53
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 1008.68
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 922.99
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 879.57
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 17.43
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 16.19
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 14.13
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 64.36
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 42.34
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 44.94
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 1449.57
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 1420.03
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 13697024,
+   "ms": 1481.33
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 172.4
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 165.12
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 164.24
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 1173.59
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 1316.12
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 1177.62
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 17.89
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 18.09
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 17.35
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 48.38
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 52.58
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 47.6
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 1859.88
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 1920.27
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 34914304,
+   "ms": 1816.51
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 157.63
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 170.47
+  },
+  {
+   "op": "create_index",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 161.76
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 1948.27
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 2124.82
+  },
+  {
+   "op": "rewrite",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 2125.33
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 26.1
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 22.57
+  },
+  {
+   "op": "scan",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 24.93
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 66.23
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 69.98
+  },
+  {
+   "op": "validate_fk",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 68.34
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 4174.13
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 2970.51
+  },
+  {
+   "op": "update_all",
+   "rows": 200000,
+   "bytes": 71294976,
+   "ms": 3125.86
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 314.78
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 281.99
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 240.86
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 1782.78
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 1746.68
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 1675.85
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 27.6
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 28.34
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 26.9
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 82.61
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 81.28
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 78.4
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 2629.42
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 2687.1
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 27353088,
+   "ms": 2960.94
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 294.98
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 272.1
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 259.18
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 2271.64
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 2488.05
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 2456.46
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 35.11
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 35.74
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 33.18
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 89.27
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 93.64
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 93.21
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 4964.73
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 3712.86
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 69779456,
+   "ms": 3548.69
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 245.86
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 248.58
+  },
+  {
+   "op": "create_index",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 264.7
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 4213.34
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 4353.17
+  },
+  {
+   "op": "rewrite",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 4191.98
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 53.58
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 49.34
+  },
+  {
+   "op": "scan",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 47.04
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 129.26
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 137.16
+  },
+  {
+   "op": "validate_fk",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 129.32
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 8055.42
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 5520.14
+  },
+  {
+   "op": "update_all",
+   "rows": 400000,
+   "bytes": 142548992,
+   "ms": 5706.97
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 534.12
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 475.17
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 482.44
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 3484.39
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 3478.58
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 3573.73
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 58.64
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 55.24
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 54.4
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 170.06
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 165.56
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 173.12
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 5797.32
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 5203.79
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 54665216,
+   "ms": 5448.09
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 587.22
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 479.67
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 482.38
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 4932.82
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 5004.92
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 4878.71
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 71.7
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 67.58
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 63.07
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 191.6
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 176.92
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 206.39
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 7794.72
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 10676.23
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 139517952,
+   "ms": 8450.48
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 753.78
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 703.77
+  },
+  {
+   "op": "create_index",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 709.32
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 8466.79
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 8461.32
+  },
+  {
+   "op": "rewrite",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 8583.64
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 162.93
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 174.09
+  },
+  {
+   "op": "scan",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 139.08
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 297.65
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 293.14
+  },
+  {
+   "op": "validate_fk",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 320.13
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 17994.18
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 13115.06
+  },
+  {
+   "op": "update_all",
+   "rows": 800000,
+   "bytes": 285057024,
+   "ms": 18120.9
+  }
+ ]
+}

@@ -1,0 +1,873 @@
+{
+ "summary": {
+  "orders": 300000,
+  "limit_ms": 200,
+  "repeats": 3,
+  "machine": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "rehearsal_per_run": {
+   "precision": 0.971,
+   "recall": 1.0,
+   "true_positive": 33,
+   "false_positive": 1,
+   "false_negative": 0,
+   "true_negative": 26
+  },
+  "squawk": {
+   "precision": 0.692,
+   "recall": 0.818,
+   "true_positive": 9,
+   "false_positive": 4,
+   "false_negative": 2,
+   "true_negative": 5
+  },
+  "cases_with_same_verdict_every_run": 19,
+  "flagged": 11,
+  "verified_rewrites_by_rules": 7,
+  "median_longest_block_ms_before": 1156.9,
+  "median_longest_block_ms_after": 0,
+  "replay_start_error_p99_ms_median": 2.085
+ },
+ "cases": [
+  {
+   "name": "uuid-default",
+   "harmful": true,
+   "sql": "ALTER TABLE orders ADD COLUMN public_id uuid NOT NULL DEFAULT gen_random_uuid()",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 2088.2,
+     "p99_during_ms": 2103.55,
+     "migration_ms": 2161.4,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 2088 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.15
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 2034.1,
+     "p99_during_ms": 2043.5,
+     "migration_ms": 2132.0,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 2034 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.11
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 2032.2,
+     "p99_during_ms": 2050.01,
+     "migration_ms": 2105.8,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 2032 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.14
+    }
+   ],
+   "squawk": [
+    "adding-field-with-default"
+   ],
+   "rewrite": "verified",
+   "after": {
+    "max_block_ms": 31.3,
+    "p99_during_ms": 7.72,
+    "migration_ms": 9077.6
+   }
+  },
+  {
+   "name": "int-to-bigint",
+   "harmful": true,
+   "sql": "ALTER TABLE orders ALTER COLUMN total_cents TYPE bigint",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 1156.9,
+     "p99_during_ms": 1180.13,
+     "migration_ms": 1218.7,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 1157 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.1
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 1281.3,
+     "p99_during_ms": 1282.47,
+     "migration_ms": 1298.4,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 1281 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.07
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 1217.1,
+     "p99_during_ms": 1219.31,
+     "migration_ms": 1266.9,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 1217 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.05
+    }
+   ],
+   "squawk": [
+    "changing-column-type"
+   ],
+   "rewrite": "verified",
+   "after": {
+    "max_block_ms": 0,
+    "p99_during_ms": 6.17,
+    "migration_ms": 8863.2
+   }
+  },
+  {
+   "name": "bulk-update-not-null",
+   "harmful": true,
+   "sql": "UPDATE orders SET status = 'paid'; ALTER TABLE orders ALTER COLUMN status SET NOT NULL",
+   "runs": [
+    {
+     "verdict": "failed",
+     "max_block_ms": 4095.0,
+     "p99_during_ms": 3474.32,
+     "migration_ms": 5605.7,
+     "broken": 0,
+     "reasons": [
+      "deadlock detected (SQLSTATE 40P01)"
+     ],
+     "replay_start_error_p99_ms": 2.08
+    },
+    {
+     "verdict": "failed",
+     "max_block_ms": 4107.8,
+     "p99_during_ms": 3490.94,
+     "migration_ms": 5550.8,
+     "broken": 0,
+     "reasons": [
+      "deadlock detected (SQLSTATE 40P01)"
+     ],
+     "replay_start_error_p99_ms": 4.23
+    },
+    {
+     "verdict": "failed",
+     "max_block_ms": 3890.3,
+     "p99_during_ms": 3493.78,
+     "migration_ms": 5401.4,
+     "broken": 0,
+     "reasons": [
+      "deadlock detected (SQLSTATE 40P01)"
+     ],
+     "replay_start_error_p99_ms": 2.09
+    }
+   ],
+   "squawk": [
+    "adding-not-nullable-field"
+   ],
+   "rewrite": "verified",
+   "after": {
+    "max_block_ms": 31.4,
+    "p99_during_ms": 6.98,
+    "migration_ms": 7451.5
+   }
+  },
+  {
+   "name": "bulk-update",
+   "harmful": true,
+   "sql": "UPDATE orders SET note = 'archived'",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 2950.3,
+     "p99_during_ms": 2652.89,
+     "migration_ms": 4464.7,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 2950 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.07
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 3033.2,
+     "p99_during_ms": 2430.54,
+     "migration_ms": 4460.2,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 3033 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.12
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 2812.1,
+     "p99_during_ms": 2545.57,
+     "migration_ms": 4344.7,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 2812 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.18
+    }
+   ],
+   "squawk": [],
+   "rewrite": "verified",
+   "after": {
+    "max_block_ms": 0,
+    "p99_during_ms": 6.87,
+    "migration_ms": 6544.2
+   }
+  },
+  {
+   "name": "index-large",
+   "harmful": true,
+   "sql": "CREATE INDEX orders_note_idx ON orders (note)",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 561.4,
+     "p99_during_ms": 512.58,
+     "migration_ms": 557.4,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 561 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.1
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 531.7,
+     "p99_during_ms": 502.86,
+     "migration_ms": 552.9,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 532 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 1.98
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 563.5,
+     "p99_during_ms": 570.98,
+     "migration_ms": 567.4,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 564 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.08
+    }
+   ],
+   "squawk": [
+    "require-concurrent-index-creation"
+   ],
+   "rewrite": "verified",
+   "after": {
+    "max_block_ms": 0,
+    "p99_during_ms": 5.69,
+    "migration_ms": 793.9
+   }
+  },
+  {
+   "name": "unique-large",
+   "harmful": true,
+   "sql": "ALTER TABLE orders ADD CONSTRAINT orders_id_customer UNIQUE (id, customer_id)",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 250.4,
+     "p99_during_ms": 253.72,
+     "migration_ms": 286.6,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 250 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.1
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 283.0,
+     "p99_during_ms": 254.57,
+     "migration_ms": 284.3,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 283 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.05
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 315.0,
+     "p99_during_ms": 319.26,
+     "migration_ms": 311.6,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 315 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.16
+    }
+   ],
+   "squawk": [
+    "disallowed-unique-constraint"
+   ],
+   "rewrite": "verified",
+   "after": {
+    "max_block_ms": 0,
+    "p99_during_ms": 7.78,
+    "migration_ms": 372.6
+   }
+  },
+  {
+   "name": "foreign-key",
+   "harmful": true,
+   "sql": "ALTER TABLE order_items ADD FOREIGN KEY (order_id) REFERENCES orders (id)",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 405.8,
+     "p99_during_ms": 427.86,
+     "migration_ms": 434.1,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 406 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.05
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 440.9,
+     "p99_during_ms": 426.06,
+     "migration_ms": 424.6,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 441 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.09
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 408.2,
+     "p99_during_ms": 390.61,
+     "migration_ms": 440.9,
+     "broken": 0,
+     "reasons": [
+      "Queries were blocked for up to 408 ms (limit 200 ms)."
+     ],
+     "replay_start_error_p99_ms": 2.19
+    }
+   ],
+   "squawk": [
+    "adding-foreign-key-constraint",
+    "constraint-missing-not-valid"
+   ],
+   "rewrite": "verified",
+   "after": {
+    "max_block_ms": 0,
+    "p99_during_ms": 5.27,
+    "migration_ms": 437.2
+   }
+  },
+  {
+   "name": "rename-column",
+   "harmful": true,
+   "sql": "ALTER TABLE orders RENAME COLUMN total_cents TO amount_cents",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 17.76,
+     "migration_ms": 12.4,
+     "broken": 2,
+     "reasons": [
+      "2 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.02
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 20.56,
+     "migration_ms": 13.5,
+     "broken": 2,
+     "reasons": [
+      "2 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.17
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 11.75,
+     "migration_ms": 13.8,
+     "broken": 2,
+     "reasons": [
+      "2 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.04
+    }
+   ],
+   "squawk": [
+    "renaming-column"
+   ],
+   "rewrite": "no_proposal"
+  },
+  {
+   "name": "rename-table",
+   "harmful": true,
+   "sql": "ALTER TABLE customers RENAME TO clients",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.39,
+     "migration_ms": 13.6,
+     "broken": 1,
+     "reasons": [
+      "1 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.04
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.27,
+     "migration_ms": 14.1,
+     "broken": 1,
+     "reasons": [
+      "1 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.05
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.23,
+     "migration_ms": 14.2,
+     "broken": 1,
+     "reasons": [
+      "1 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.15
+    }
+   ],
+   "squawk": [
+    "renaming-table"
+   ],
+   "rewrite": "no_proposal"
+  },
+  {
+   "name": "drop-used-column",
+   "harmful": true,
+   "sql": "ALTER TABLE customers DROP COLUMN country",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.75,
+     "migration_ms": 19.1,
+     "broken": 1,
+     "reasons": [
+      "1 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.17
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.25,
+     "migration_ms": 19.5,
+     "broken": 1,
+     "reasons": [
+      "1 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.07
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.16,
+     "migration_ms": 18.9,
+     "broken": 1,
+     "reasons": [
+      "1 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.17
+    }
+   ],
+   "squawk": [
+    "ban-drop-column"
+   ],
+   "rewrite": "no_proposal"
+  },
+  {
+   "name": "check-rejects-writes",
+   "harmful": true,
+   "sql": "ALTER TABLE orders ADD CONSTRAINT big CHECK (total_cents > 40000) NOT VALID",
+   "runs": [
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 5.39,
+     "migration_ms": 24.5,
+     "broken": 2,
+     "reasons": [
+      "2 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.14
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 56.0,
+     "p99_during_ms": 10.64,
+     "migration_ms": 29.7,
+     "broken": 2,
+     "reasons": [
+      "2 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.02
+    },
+    {
+     "verdict": "unsafe",
+     "max_block_ms": 0,
+     "p99_during_ms": 6.82,
+     "migration_ms": 22.5,
+     "broken": 2,
+     "reasons": [
+      "2 query type(s) that worked before now fail."
+     ],
+     "replay_start_error_p99_ms": 2.03
+    }
+   ],
+   "squawk": [],
+   "rewrite": "no_proposal"
+  },
+  {
+   "name": "add-column",
+   "harmful": false,
+   "sql": "ALTER TABLE orders ADD COLUMN gift boolean",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.97,
+     "migration_ms": 16.1,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.14
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.74,
+     "migration_ms": 17.5,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.11
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.8,
+     "migration_ms": 13.9,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.04
+    }
+   ],
+   "squawk": []
+  },
+  {
+   "name": "add-constant-default",
+   "harmful": false,
+   "sql": "ALTER TABLE orders ADD COLUMN currency text NOT NULL DEFAULT 'INR'",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 60.8,
+     "p99_during_ms": 4.48,
+     "migration_ms": 22.5,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.11
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.35,
+     "migration_ms": 23.6,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.15
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.75,
+     "migration_ms": 22.9,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.17
+    }
+   ],
+   "squawk": []
+  },
+  {
+   "name": "index-concurrently",
+   "harmful": false,
+   "sql": "CREATE INDEX CONCURRENTLY orders_note_idx ON orders (note)",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 5.88,
+     "migration_ms": 676.0,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.13
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 6.01,
+     "migration_ms": 648.2,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.06
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 5.2,
+     "migration_ms": 824.7,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 1.92
+    }
+   ],
+   "squawk": []
+  },
+  {
+   "name": "foreign-key-not-valid",
+   "harmful": false,
+   "sql": "ALTER TABLE order_items ADD CONSTRAINT items_order FOREIGN KEY (order_id) REFERENCES orders (id) NOT VALID",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 5.77,
+     "migration_ms": 33.0,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.06
+    },
+    {
+     "verdict": "failed",
+     "max_block_ms": 1033.0,
+     "p99_during_ms": 1004.9,
+     "migration_ms": 1030.2,
+     "broken": 0,
+     "reasons": [
+      "deadlock detected (SQLSTATE 40P01)"
+     ],
+     "replay_start_error_p99_ms": 2.3
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 5.79,
+     "migration_ms": 35.0,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.11
+    }
+   ],
+   "squawk": []
+  },
+  {
+   "name": "drop-unused-column",
+   "harmful": false,
+   "sql": "ALTER TABLE orders DROP COLUMN note",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.23,
+     "migration_ms": 18.0,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.08
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.45,
+     "migration_ms": 16.8,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.19
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 53.6,
+     "p99_during_ms": 15.75,
+     "migration_ms": 20.3,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.08
+    }
+   ],
+   "squawk": [
+    "ban-drop-column"
+   ]
+  },
+  {
+   "name": "index-small-table",
+   "harmful": false,
+   "sql": "CREATE INDEX products_title_idx ON products (title)",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 5.28,
+     "migration_ms": 30.2,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.09
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.71,
+     "migration_ms": 27.4,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.06
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 4.77,
+     "migration_ms": 27.8,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.06
+    }
+   ],
+   "squawk": [
+    "require-concurrent-index-creation"
+   ]
+  },
+  {
+   "name": "not-null-small-table",
+   "harmful": false,
+   "sql": "ALTER TABLE customers ALTER COLUMN country SET NOT NULL",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.52,
+     "migration_ms": 22.5,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.06
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.76,
+     "migration_ms": 24.4,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.13
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.61,
+     "migration_ms": 24.5,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.04
+    }
+   ],
+   "squawk": [
+    "adding-not-nullable-field"
+   ]
+  },
+  {
+   "name": "type-change-small-table",
+   "harmful": false,
+   "sql": "ALTER TABLE products ALTER COLUMN stock TYPE bigint",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 44.0,
+     "p99_during_ms": 6.84,
+     "migration_ms": 69.1,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.06
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 44.1,
+     "p99_during_ms": 7.47,
+     "migration_ms": 69.0,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.06
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 41.3,
+     "p99_during_ms": 6.92,
+     "migration_ms": 68.8,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.11
+    }
+   ],
+   "squawk": [
+    "changing-column-type"
+   ]
+  },
+  {
+   "name": "new-table",
+   "harmful": false,
+   "sql": "CREATE TABLE coupons (id bigint PRIMARY KEY, code text NOT NULL UNIQUE)",
+   "runs": [
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.14,
+     "migration_ms": 49.6,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.07
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 3.29,
+     "migration_ms": 44.5,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.05
+    },
+    {
+     "verdict": "safe",
+     "max_block_ms": 0,
+     "p99_during_ms": 2.97,
+     "migration_ms": 42.3,
+     "broken": 0,
+     "reasons": [],
+     "replay_start_error_p99_ms": 2.08
+    }
+   ],
+   "squawk": []
+  }
+ ]
+}

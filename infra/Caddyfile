@@ -1,0 +1,13 @@
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	# Metrics stay on the internal network. This must be a handle block: Caddy runs handle before a bare respond.
+	handle /api/metrics* {
+		respond 404
+	}
+	handle_path /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

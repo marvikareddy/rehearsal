@@ -1,0 +1,59 @@
+{
+ "sessions": 32,
+ "runs": [
+  {
+   "target_per_second": 500,
+   "achieved_per_second": 496,
+   "start_lateness_ms": {
+    "p50": 0.75,
+    "p95": 1.84,
+    "p99": 2.15
+   }
+  },
+  {
+   "target_per_second": 1000,
+   "achieved_per_second": 991,
+   "start_lateness_ms": {
+    "p50": 0.74,
+    "p95": 1.82,
+    "p99": 2.11
+   }
+  },
+  {
+   "target_per_second": 2000,
+   "achieved_per_second": 1981,
+   "start_lateness_ms": {
+    "p50": 0.72,
+    "p95": 1.63,
+    "p99": 2.04
+   }
+  },
+  {
+   "target_per_second": 4000,
+   "achieved_per_second": 3962,
+   "start_lateness_ms": {
+    "p50": 0.72,
+    "p95": 1.64,
+    "p99": 2.0
+   }
+  },
+  {
+   "target_per_second": 8000,
+   "achieved_per_second": 7921,
+   "start_lateness_ms": {
+    "p50": 0.82,
+    "p95": 1.89,
+    "p99": 2.3
+   }
+  },
+  {
+   "target_per_second": 16000,
+   "achieved_per_second": 15845,
+   "start_lateness_ms": {
+    "p50": 0.84,
+    "p95": 2.13,
+    "p99": 5.85
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "statements_sent": 1527,
+ "statements_captured": 1527,
+ "multiset_overlap": 1.0,
+ "skipped": {
+  "unparsed": 0,
+  "unsupported": 0,
+  "other": 16
+ },
+ "spacing_error_ms": {
+  "p50": 0.55,
+  "p99": 4.06
+ }
+}

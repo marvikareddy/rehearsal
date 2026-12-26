@@ -1,0 +1,41 @@
+{
+ "GET /rehearsals": {
+  "one_client_ms": {
+   "p50": 6.6,
+   "p95": 7.7,
+   "p99": 8.7
+  },
+  "eight_clients_ms": {
+   "p50": 36.7,
+   "p95": 47.7,
+   "p99": 540.5
+  },
+  "eight_clients_requests_per_second": 110
+ },
+ "GET /rehearsals/{id}": {
+  "one_client_ms": {
+   "p50": 11.4,
+   "p95": 13.9,
+   "p99": 24.5
+  },
+  "eight_clients_ms": {
+   "p50": 69.2,
+   "p95": 85.1,
+   "p99": 92.5
+  },
+  "eight_clients_requests_per_second": 82
+ },
+ "POST /analyse": {
+  "one_client_ms": {
+   "p50": 7.2,
+   "p95": 8.8,
+   "p99": 10.3
+  },
+  "eight_clients_ms": {
+   "p50": 44.5,
+   "p95": 57.1,
+   "p99": 62.4
+  },
+  "eight_clients_requests_per_second": 113
+ }
+}
