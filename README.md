@@ -123,8 +123,8 @@ docker compose --profile monitoring up -d   # adds Prometheus, Grafana (:3001) a
 The first build took about 5 minutes on the test laptop. The sandbox container has no internet access and cannot reach the results
 database. For traces in Jaeger, set `REHEARSAL_OTLP_ENDPOINT` as shown in `.env.example`.
 
-> **Status:** the full stack, including monitoring, was built and tested with Docker 29 on Windows. The CI workflow and the
-> Terraform files have not been run yet.
+> **Status:** the full stack, including monitoring, was built and tested with Docker 29 on Windows. GitHub Actions runs the
+> tests and builds the full stack on every push. The Terraform files have not been run yet.
 
 ### Your own database and traffic
 ```powershell

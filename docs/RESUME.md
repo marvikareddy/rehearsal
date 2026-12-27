@@ -13,7 +13,7 @@
   lease-based PostgreSQL job queue tested by killing a live worker.
 
 Every number comes from `bench/results`. Rerun the suite on your own machine and use your own figures.
-The Docker Compose stack has been built and tested. Do not add "CI/CD", "AWS" or "Terraform" until you have run them, and do not claim results from a language model until
+The Docker Compose stack has been built and tested. GitHub Actions tests every push, so "CI" is fair; nothing deploys automatically, so do not write "CD". Do not add "AWS" or "Terraform" until you have run them, and do not claim results from a language model until
 you have tested one.
 
 **GitHub description:** Rehearse PostgreSQL migrations against replayed production traffic. Measures who gets blocked, then builds and verifies a safer plan.
